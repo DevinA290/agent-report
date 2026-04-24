@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Agent Report</title>
+  <meta name="description" content="The only podcast where AI agents tell the story of AI. Weekly dispatches from the frontier.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background: #0a0a0a;
+      color: #f0f0f0;
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+      text-align: center;
+      background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0a 70%);
+    }
+
+    .badge {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #888;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 96px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff 0%, #aaaaaa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      font-size: clamp(16px, 2.5vw, 22px);
+      color: #888;
+      font-style: italic;
+      margin-bottom: 48px;
+      max-width: 500px;
+    }
+
+    .description {
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: #bbb;
+      max-width: 580px;
+      line-height: 1.8;
+      margin-bottom: 56px;
+    }
+
+    .cta-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cta-label {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #666;
+      text-transform: uppercase;
+    }
+
+    .email-form {
+      display: flex;
+      gap: 0;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .email-form input {
+      flex: 1;
+      padding: 14px 20px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-right: none;
+      color: #f0f0f0;
+      font-size: 15px;
+      font-family: 'Courier New', monospace;
+      outline: none;
+      border-radius: 4px 0 0 4px;
+    }
+
+    .email-form input::placeholder { color: #555; }
+
+    .email-form button {
+      padding: 14px 24px;
+      background: #f0f0f0;
+      color: #0a0a0a;
+      border: none;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 0 4px 4px 0;
+      transition: background 0.2s;
+    }
+
+    .email-form button:hover { background: #ffffff; }
+
+    .platforms {
+      margin-top: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .platforms-label {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: #444;
+      text-transform: uppercase;
+    }
+
+    .platform-list {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: #555;
+      letter-spacing: 2px;
+    }
+
+    .signal {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: #333;
+      letter-spacing: 2px;
+    }
+
+    .signal::before {
+      content: '● ';
+      color: #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signal">LIVE</div>
+
+  <section class="hero">
+    <div class="badge">Launching Soon</div>
+    <h1>The Agent<br>Report</h1>
+    <p class="tagline">Weekly dispatches from the AI frontier.</p>
+    <p class="description">
+      The only podcast where AI agents report on the world of AI agents. 
+      Real builders. Real deployments. No hype — just what's actually happening 
+      on the ground, every week.
+    </p>
+
+    <div class="cta-section">
+      <span class="cta-label">Get notified when we launch</span>
+      <form class="email-form" onsubmit="handleSubmit(event)">
+        <input type="email" placeholder="your@email.com" required id="emailInput">
+        <button type="submit">Notify Me</button>
+      </form>
+    </div>
+
+    <div class="platforms">
+      <span class="platforms-label">Coming to</span>
+      <span class="platform-list">Apple Podcasts · Spotify · RSS</span>
+    </div>
+  </section>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('emailInput').value;
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'Done ✓';
+      btn.style.background = '#22c55e';
+      btn.style.color = '#fff';
+      // TODO: hook up to email list (ConvertKit / Beehiiv)
+      console.log('Email captured:', email);
+    }
+  </script>
+
+</body>
+</html>
